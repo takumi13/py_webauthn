@@ -1,0 +1,122 @@
+@startuml
+title WebAuthn.io - Register / Attestation
+
+skinparam defaultFontName Noto Sans CJK JP
+skinparam defaultFontSize 14
+hide footbox
+autonumber
+
+actor "利用者" as User
+participant "Web画面\n(Alpine.js)" as UI
+participant "SimpleWebAuthn\nBrowser 12.0.0" as SW
+participant "ブラウザ\nWebAuthn API" as Browser
+participant "認証器\n(Authenticator)" as Auth
+participant "RPサーバー\n(Django)" as RP
+participant "py_webauthn\n3.1.0" as Py
+database "Redis" as Redis
+
+== 登録オプションの取得 ==
+
+' webauthn.io/_app/homepage/templates/homepage/sections/webauthn_form.html
+User -> UI : Register 押下
+UI -> UI : handleClickRegister()\nhandleSubmit() → _startRegistration()
+UI -> RP : POST /registration/options\nusername, Advanced Settings の選択値
+' webauthn.io/_app/homepage/views/registration_options.py
+' webauthn.io/_app/homepage/services/registration.py
+RP -> Redis : ユーザーの登録済みCredential取得 (DB 0)
+Redis --> RP : 既存Credential一覧
+RP -> Py : generate_registration_options(...)
+Py -> Py : challenge生成 (64バイトの乱数)
+Py --> RP : PublicKeyCredentialCreationOptions
+RP -> Redis : usernameをキーにoptionsを一時保存\n(DB 2、120秒)
+RP --> UI : options JSON\nextensions.credProps = true を追加
+
+== WebAuthn APIによるCredential作成 ==
+
+UI -> SW : startRegistration({optionsJSON})
+SW -> SW : challenge, user.id, excludeCredentials[].id\nをBase64URLからバイナリへ変換
+SW -> Browser : **navigator.credentials.create({publicKey, signal})**
+note over SW, Browser
+  **publicKey の主要オプション（画面初期値）**
+  rp: {id: RP_ID, name: RP_NAME}
+  user: {id: bytes("webauthnio-" + username),
+          name: username, displayName: username}
+  challenge: サーバーで生成した乱数
+  pubKeyCredParams: [{type: "public-key", alg: -8},
+                     {type: "public-key", alg: -7},
+                     {type: "public-key", alg: -257}]
+    EdDSA / ES256 / RS256 の順に指定
+  authenticatorSelection:
+    userVerification: "preferred" （本人確認を推奨）
+    residentKey: "preferred" （Discoverable Credentialを推奨）
+    requireResidentKey: false
+    authenticatorAttachment: 初期値では省略
+      （platform / cross-platform を選択可能）
+  attestation: "none" （証明情報の提供方針。directも選択可能）
+  excludeCredentials: 登録済みCredentialのID等
+  extensions: {credProps: true} （Discoverableかを取得）
+  timeout: 60000 （ミリ秒）
+  hints: [] （認証器の優先候補）
+end note
+
+' 以下のブラウザ・認証器内部はAPIの動作を概念的に表現
+Browser -> Browser : clientDataJSON生成\n(type = "webauthn.create", challenge, origin)
+Browser -> Auth : Credential作成要求\nRP情報、ユーザー情報、アルゴリズム、\nclientDataHash等
+Auth -> User : ユーザー操作・必要に応じて本人確認を要求
+User --> Auth : 承認 / 生体認証 / PIN等
+Auth -> Auth : RPに紐づく鍵ペアを生成\n秘密鍵を認証器側で管理
+Auth --> Browser : authenticator data、attestation statement等
+Browser -> Browser : attestation指定に応じて応答を構成
+Browser --> SW : PublicKeyCredential\n(response: AuthenticatorAttestationResponse)
+SW -> SW : 応答をJSON化（バイナリはBase64URL）
+SW --> UI : regResp
+note over UI, SW
+  **主な登録応答**
+  id / rawId / type
+  response.clientDataJSON
+  response.attestationObject (CBOR)
+    fmt, authData, attStmt
+    authDataにCredential ID、公開鍵、AAGUID等
+  clientExtensionResults (credProps等)
+  response.transports（取得可能な場合）
+end note
+
+== Attestationの検証と登録完了 ==
+
+UI -> RP : POST /registration/verification\n{username, response: regResp}
+' webauthn.io/_app/homepage/views/registration_verification.py
+' webauthn.io/_app/homepage/services/registration.py
+RP -> Redis : 保存したoptionsを取得 (DB 2)
+Redis --> RP : options
+RP -> Redis : optionsを削除（検証前）
+RP -> Py : **verify_registration_response(...)**
+note over RP, Py
+  credential = 受信したCredential
+  expected_challenge = 保存したchallenge
+  expected_rp_id = RP_ID
+  expected_origin = RP_EXPECTED_ORIGIN
+  require_user_presence = true (ライブラリ既定)
+  require_user_verification = (userVerification == "required")
+  supported_pub_key_algs = 保存したpubKeyCredParamsのalg
+end note
+Py -> Py : clientDataJSON・attestationObjectを解析\nchallenge / origin / type / RP ID hashを照合\nUP・必要時UVフラグ、公開鍵とアルゴリズム等を検証
+alt fmt == "none"（初期設定で想定される応答）
+    Py -> Py : attStmtが空であることを確認
+else その他の対応fmt
+    Py -> Py : packed / fido-u2f / tpm等の\n形式別Attestation検証
+end
+note right of Py
+  このアプリはAttestation用の
+  ルート証明書を明示指定していない。
+end note
+alt 検証成功
+    Py --> RP : VerifiedRegistration\nCredential ID, 公開鍵, signCount, AAGUID等
+    RP -> Redis : Credentialを保存 (DB 0、24時間)\ntransports・discoverable判定等も保存
+    RP --> UI : HTTP 200 {"verified": true}
+    UI --> User : Success! Now try to authenticate...
+else 検証失敗
+    Py --> RP : 検証例外
+    RP --> UI : HTTP 400 {"error": "..."}
+    UI --> User : Registration failed
+end
+@enduml
