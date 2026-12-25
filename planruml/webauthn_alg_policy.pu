@@ -1,0 +1,39 @@
+@startuml
+title WebAuthn Algorithm Policy
+
+skinparam defaultFontName Noto Sans CJK JP
+hide footbox
+
+participant RP
+participant "FIDOサーバ" as FIDO
+participant Authenticator as Auth
+
+RP -> FIDO : 認証オプション要求
+FIDO --> RP : 認証オプション
+
+RP -> Auth : **navigator.credentials.get()**
+note over RP, Auth
+  preferredAlgs: [alg["ML-DSA-87"], alg["ML-DSA-65"], alg["ML-DSA-44"], alg["ES384"], alg["ES256"], alg["RS256"]]
+  extensions: algPolicy: {
+    createAlgs: [alg["ML-DSA-87"], alg["ML-DSA-65"], alg["ML-DSA-44"]],
+    createExtensions: {...},
+    deleteCredentials: [alg["ES384"], alg["ES256"], alg["RS256"]]
+  }}
+end note
+
+Auth -> Auth : preferredAlgs の優先順位に従い\n認証用Credentialを選択
+
+opt deleteCredentials が指定された場合（単一の認証用Credentialを指定・UV済み）
+    Auth -> Auth : 指定された旧Credentialを削除\n（同一RP・ユーザーに限定）
+end
+
+opt createAlgs の最優先の対応アルゴリズムのCredentialが未保有
+    Auth -> Auth : 新しいCredentialを追加
+end
+
+Auth --> RP : Assertion
+RP -> FIDO : Assertion
+FIDO -> FIDO : 検証成功時に新しいCredentialを登録
+FIDO --> RP : 認証結果
+
+@enduml

@@ -1,0 +1,207 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1145" height="507" viewBox="20 5 1145 507" role="img" content="&lt;mxfile host=&quot;65bd71144e&quot;&gt;&#10;    &lt;diagram id=&quot;_eR-XPePDWDk2tQh_2m-&quot; name=&quot;Page-1&quot;&gt;&#10;        &lt;mxGraphModel dx=&quot;1163&quot; dy=&quot;1623&quot; grid=&quot;1&quot; gridSize=&quot;10&quot; guides=&quot;1&quot; tooltips=&quot;1&quot; connect=&quot;1&quot; arrows=&quot;1&quot; fold=&quot;1&quot; page=&quot;1&quot; pageScale=&quot;1&quot; pageWidth=&quot;827&quot; pageHeight=&quot;1169&quot; math=&quot;0&quot; shadow=&quot;0&quot; adaptiveColors=&quot;auto&quot;&gt;&#10;            &lt;root&gt;&#10;                &lt;mxCell id=&quot;0&quot;/&gt;&#10;                &lt;mxCell id=&quot;1&quot; parent=&quot;0&quot;/&gt;&#10;                &lt;mxCell id=&quot;title&quot; parent=&quot;1&quot; style=&quot;text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#334155;fontSize=13;align=left;fontSize=22;fontColor=#0f172a;html=1;whiteSpace=wrap;&quot; value=&quot;&amp;lt;b&amp;gt;既存パスキーから PQC 対応パスキーへの移行（2026年12月時点）&amp;lt;/b&amp;gt;&quot; vertex=&quot;1&quot;&gt;&#10;                    &lt;mxGeometry height=&quot;35&quot; width=&quot;1105&quot; x=&quot;40&quot; y=&quot;15&quot; as=&quot;geometry&quot;/&gt;&#10;                &lt;/mxCell&gt;&#10;                &lt;mxCell id=&quot;screen0&quot; parent=&quot;1&quot; style=&quot;rounded=1;arcSize=8;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=2;html=1;whiteSpace=wrap;&quot; value=&quot;&quot; vertex=&quot;1&quot;&gt;&#10;                    &lt;mxGeometry height=&quot;250&quot; width=&quot;235&quot; x=&quot;40&quot; y=&quot;90&quot; as=&quot;geometry&quot;/&gt;&#10;                &lt;/mxCell&gt;&#10;                &lt;mxCell id=&quot;caption0&quot; parent=&quot;1&quot; style=&quot;text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#334155;fontSize=13;fontSize=15;html=1;whiteSpace=wrap;&quot; value=&quot;&amp;lt;b&amp;gt;ログイン画面&amp;lt;/b&amp;gt;&quot; vertex=&quot;1&quot;&gt;&#10;                    &lt;mxGeometry height=&quot;30&quot; width=&quot;235&quot; x=&quot;40&quot; y=&quot;53&quot; as=&quot;geometry&quot;/&gt;&#10;                &lt;/mxCell&gt;&#10;                &lt;mxCell id=&quot;screen1&quot; parent=&quot;1&quot; style=&quot;rounded=1;arcSize=8;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=2;html=1;whiteSpace=wrap;&quot; value=&quot;&quot; vertex=&quot;1&quot;&gt;&#10;                    &lt;mxGeometry height=&quot;250&quot; width=&quot;235&quot; x=&quot;330&quot; y=&quot;90&quot; as=&quot;geometry&quot;/&gt;&#10;                &lt;/mxCell&gt;&#10;                &lt;mxCell id=&quot;caption1&quot; parent=&quot;1&quot; style=&quot;text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#334155;fontSize=13;fontSize=15;html=1;whiteSpace=wrap;&quot; value=&quot;&amp;lt;b&amp;gt;パスキー認証&amp;lt;/b&amp;gt;&quot; vertex=&quot;1&quot;&gt;&#10;                    &lt;mxGeometry height=&quot;30&quot; width=&quot;235&quot; x=&quot;330&quot; y=&quot;53&quot; as=&quot;geometry&quot;/&gt;&#10;                &lt;/mxCell&gt;&#10;                &lt;mxCell id=&quot;screen2&quot; parent=&quot;1&quot; style=&quot;rounded=1;arcSize=8;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=2;html=1;whiteSpace=wrap;&quot; value=&quot;&quot; vertex=&quot;1&quot;&gt;&#10;                    &lt;mxGeometry height=&quot;250&quot; width=&quot;235&quot; x=&quot;620&quot; y=&quot;90&quot; as=&quot;geometry&quot;/&gt;&#10;                &lt;/mxCell&gt;&#10;                &lt;mxCell id=&quot;caption2&quot; parent=&quot;1&quot; style=&quot;text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#334155;fontSize=13;fontSize=15;html=1;whiteSpace=wrap;&quot; value=&quot;&amp;lt;b&amp;gt;ログイン後の画面&amp;lt;/b&amp;gt;&quot; vertex=&quot;1&quot;&gt;&#10;                    &lt;mxGeometry height=&quot;30&quot; width=&quot;235&quot; x=&quot;620&quot; y=&quot;53&quot; as=&quot;geometry&quot;/&gt;&#10;                &lt;/mxCell&gt;&#10;                &lt;mxCell id=&quot;screen3&quot; parent=&quot;1&quot; style=&quot;rounded=1;arcSize=8;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=2;html=1;whiteSpace=wrap;&quot; value=&quot;&quot; vertex=&quot;1&quot;&gt;&#10;                    &lt;mxGeometry height=&quot;250&quot; width=&quot;235&quot; x=&quot;910&quot; y=&quot;90&quot; as=&quot;geometry&quot;/&gt;&#10;                &lt;/mxCell&gt;&#10;                &lt;mxCell id=&quot;caption3&quot; parent=&quot;1&quot; style=&quot;text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#334155;fontSize=13;fontSize=15;html=1;whiteSpace=wrap;&quot; value=&quot;&amp;lt;b&amp;gt;パスキー登録&amp;lt;/b&amp;gt;&quot; vertex=&quot;1&quot;&gt;&#10;                    &lt;mxGeometry height=&quot;30&quot; width=&quot;235&quot; x=&quot;910&quot; y=&quot;53&quot; as=&quot;geometry&quot;/&gt;&#10;                &lt;/mxCell&gt;&#10;                &lt;mxCell id=&quot;s0title&quot; parent=&quot;1&quot; style=&quot;text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#334155;fontSize=13;fontSize=21;html=1;whiteSpace=wrap;&quot; value=&quot;&amp;lt;b&amp;gt;ログイン&amp;lt;/b&amp;gt;&quot; vertex=&quot;1&quot;&gt;&#10;                    &lt;mxGeometry height=&quot;45&quot; width=&quot;205&quot; x=&quot;55&quot; y=&quot;113&quot; as=&quot;geometry&quot;/&gt;&#10;                &lt;/mxCell&gt;&#10;                &lt;mxCell id=&quot;login&quot; parent=&quot;1&quot; style=&quot;rounded=1;arcSize=12;fillColor=#2563eb;strokeColor=none;fontColor=#ffffff;fontStyle=1;fontSize=14;html=1;whiteSpace=wrap;&quot; value=&quot;パスキーでログイン&quot; vertex=&quot;1&quot;&gt;&#10;                    &lt;mxGeometry height=&quot;40&quot; width=&quot;195&quot; x=&quot;60&quot; y=&quot;212&quot; as=&quot;geometry&quot;/&gt;&#10;                &lt;/mxCell&gt;&#10;                &lt;mxCell id=&quot;s1title&quot; parent=&quot;1&quot; style=&quot;text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#334155;fontSize=13;fontSize=19;html=1;whiteSpace=wrap;&quot; value=&quot;&amp;lt;b&amp;gt;本人確認&amp;lt;/b&amp;gt;&quot; vertex=&quot;1&quot;&gt;&#10;                    &lt;mxGeometry height=&quot;40&quot; width=&quot;205&quot; x=&quot;345&quot; y=&quot;111&quot; as=&quot;geometry&quot;/&gt;&#10;                &lt;/mxCell&gt;&#10;                &lt;mxCell id=&quot;prompt1&quot; parent=&quot;1&quot; style=&quot;rounded=1;arcSize=10;fillColor=#f1f5f9;strokeColor=#94a3b8;fontColor=#0f172a;fontSize=14;html=1;whiteSpace=wrap;&quot; value=&quot;既存のパスキーを使用&amp;lt;br&amp;gt;&amp;lt;br&amp;gt;生体認証 / PIN など&quot; vertex=&quot;1&quot;&gt;&#10;                    &lt;mxGeometry height=&quot;100&quot; width=&quot;205&quot; x=&quot;345&quot; y=&quot;165&quot; as=&quot;geometry&quot;/&gt;&#10;                &lt;/mxCell&gt;&#10;                &lt;mxCell id=&quot;oldalg&quot; parent=&quot;1&quot; style=&quot;text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#334155;fontSize=13;html=1;whiteSpace=wrap;&quot; value=&quot;ES256 など&quot; vertex=&quot;1&quot;&gt;&#10;                    &lt;mxGeometry height=&quot;34&quot; width=&quot;205&quot; x=&quot;345&quot; y=&quot;277&quot; as=&quot;geometry&quot;/&gt;&#10;                &lt;/mxCell&gt;&#10;                &lt;mxCell id=&quot;s2title&quot; parent=&quot;1&quot; style=&quot;text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#334155;fontSize=13;fontSize=19;html=1;whiteSpace=wrap;&quot; value=&quot;&amp;lt;b&amp;gt;ログイン成功&amp;lt;/b&amp;gt;&quot; vertex=&quot;1&quot;&gt;&#10;                    &lt;mxGeometry height=&quot;40&quot; width=&quot;205&quot; x=&quot;635&quot; y=&quot;109&quot; as=&quot;geometry&quot;/&gt;&#10;                &lt;/mxCell&gt;&#10;                &lt;mxCell id=&quot;update&quot; parent=&quot;1&quot; style=&quot;text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#334155;fontSize=13;html=1;whiteSpace=wrap;&quot; value=&quot;量子耐性のある&amp;lt;br&amp;gt;パスキーを追加しませんか？&quot; vertex=&quot;1&quot;&gt;&#10;                    &lt;mxGeometry height=&quot;52&quot; width=&quot;205&quot; x=&quot;635&quot; y=&quot;155&quot; as=&quot;geometry&quot;/&gt;&#10;                &lt;/mxCell&gt;&#10;                &lt;mxCell id=&quot;add&quot; parent=&quot;1&quot; style=&quot;rounded=1;arcSize=12;fillColor=#2563eb;strokeColor=none;fontColor=#ffffff;fontStyle=1;fontSize=14;html=1;whiteSpace=wrap;&quot; value=&quot;新しいパスキーを登録&quot; vertex=&quot;1&quot;&gt;&#10;                    &lt;mxGeometry height=&quot;40&quot; width=&quot;195&quot; x=&quot;640&quot; y=&quot;218&quot; as=&quot;geometry&quot;/&gt;&#10;                &lt;/mxCell&gt;&#10;                &lt;mxCell id=&quot;skip&quot; parent=&quot;1&quot; style=&quot;text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#334155;fontSize=13;fontColor=#64748b;html=1;whiteSpace=wrap;&quot; value=&quot;あとで登録する&quot; vertex=&quot;1&quot;&gt;&#10;                    &lt;mxGeometry height=&quot;32&quot; width=&quot;195&quot; x=&quot;640&quot; y=&quot;270&quot; as=&quot;geometry&quot;/&gt;&#10;                &lt;/mxCell&gt;&#10;                &lt;mxCell id=&quot;s3title&quot; parent=&quot;1&quot; style=&quot;text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#334155;fontSize=13;fontSize=19;html=1;whiteSpace=wrap;&quot; value=&quot;&amp;lt;b&amp;gt;パスキーを作成&amp;lt;/b&amp;gt;&quot; vertex=&quot;1&quot;&gt;&#10;                    &lt;mxGeometry height=&quot;40&quot; width=&quot;205&quot; x=&quot;925&quot; y=&quot;111&quot; as=&quot;geometry&quot;/&gt;&#10;                &lt;/mxCell&gt;&#10;                &lt;mxCell id=&quot;prompt2&quot; parent=&quot;1&quot; style=&quot;rounded=1;arcSize=10;fillColor=#f1f5f9;strokeColor=#94a3b8;fontColor=#0f172a;fontSize=14;html=1;whiteSpace=wrap;&quot; value=&quot;新しいパスキーを保存&amp;lt;br&amp;gt;&amp;lt;br&amp;gt;生体認証 / PIN など&quot; vertex=&quot;1&quot;&gt;&#10;                    &lt;mxGeometry height=&quot;100&quot; width=&quot;205&quot; x=&quot;925&quot; y=&quot;165&quot; as=&quot;geometry&quot;/&gt;&#10;                &lt;/mxCell&gt;&#10;                &lt;mxCell id=&quot;newalg&quot; parent=&quot;1&quot; style=&quot;text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#334155;fontSize=13;fontColor=#047857;fontStyle=1;html=1;whiteSpace=wrap;&quot; value=&quot;ML-DSA-xx&quot; vertex=&quot;1&quot;&gt;&#10;                    &lt;mxGeometry height=&quot;34&quot; width=&quot;205&quot; x=&quot;925&quot; y=&quot;277&quot; as=&quot;geometry&quot;/&gt;&#10;                &lt;/mxCell&gt;&#10;                &lt;mxCell id=&quot;api1&quot; parent=&quot;1&quot; style=&quot;text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#334155;fontSize=13;fillColor=#e0f2fe;rounded=1;fontColor=#075985;html=1;whiteSpace=wrap;&quot; value=&quot;&amp;lt;b&amp;gt;① Assertion&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;navigator.credentials.get()&quot; vertex=&quot;1&quot;&gt;&#10;                    &lt;mxGeometry height=&quot;62&quot; width=&quot;235&quot; x=&quot;330&quot; y=&quot;356&quot; as=&quot;geometry&quot;/&gt;&#10;                &lt;/mxCell&gt;&#10;                &lt;mxCell id=&quot;rp&quot; parent=&quot;1&quot; style=&quot;text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#334155;fontSize=13;fillColor=#f1f5f9;rounded=1;html=1;whiteSpace=wrap;&quot; value=&quot;&amp;lt;b&amp;gt;RP による判定&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;Credential ID から登録済みの&amp;lt;br&amp;gt;COSE alg を確認（PQC 未対応）&quot; vertex=&quot;1&quot;&gt;&#10;                    &lt;mxGeometry height=&quot;78&quot; width=&quot;235&quot; x=&quot;620&quot; y=&quot;356&quot; as=&quot;geometry&quot;/&gt;&#10;                &lt;/mxCell&gt;&#10;                &lt;mxCell id=&quot;api2&quot; parent=&quot;1&quot; style=&quot;text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#334155;fontSize=13;fillColor=#dcfce7;rounded=1;fontColor=#166534;fontSize=12;html=1;whiteSpace=wrap;&quot; value=&quot;&amp;lt;b&amp;gt;② Attestation（登録）&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;navigator.credentials.create()&amp;lt;br&amp;gt;pubKeyCredParams で ML-DSA を指定&quot; vertex=&quot;1&quot;&gt;&#10;                    &lt;mxGeometry height=&quot;78&quot; width=&quot;235&quot; x=&quot;910&quot; y=&quot;356&quot; as=&quot;geometry&quot;/&gt;&#10;                &lt;/mxCell&gt;&#10;                &lt;mxCell id=&quot;note&quot; parent=&quot;1&quot; style=&quot;text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#334155;fontSize=13;rounded=1;fillColor=#fff7ed;fontColor=#9a3412;fontSize=14;html=1;whiteSpace=wrap;&quot; value=&quot;&amp;lt;b&amp;gt;UX 上の課題&amp;lt;/b&amp;gt;　認証と登録で、利用者にパスキー操作が連続して求められる&quot; vertex=&quot;1&quot;&gt;&#10;                    &lt;mxGeometry height=&quot;43&quot; width=&quot;815&quot; x=&quot;330&quot; y=&quot;459&quot; as=&quot;geometry&quot;/&gt;&#10;                &lt;/mxCell&gt;&#10;                &lt;mxCell id=&quot;e0&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;screen0&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#64748b;endArrow=block;endFill=1;labelBackgroundColor=default;defaultLabelBackgroundColor=page;&quot; target=&quot;screen1&quot;&gt;&#10;                    &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;&#10;                &lt;/mxCell&gt;&#10;                &lt;mxCell id=&quot;e1&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;screen1&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#64748b;endArrow=block;endFill=1;labelBackgroundColor=default;defaultLabelBackgroundColor=page;&quot; target=&quot;screen2&quot;&gt;&#10;                    &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;&#10;                &lt;/mxCell&gt;&#10;                &lt;mxCell id=&quot;e2&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;screen2&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#64748b;endArrow=block;endFill=1;labelBackgroundColor=default;defaultLabelBackgroundColor=page;&quot; target=&quot;screen3&quot;&gt;&#10;                    &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;&#10;                &lt;/mxCell&gt;&#10;            &lt;/root&gt;&#10;        &lt;/mxGraphModel&gt;&#10;    &lt;/diagram&gt;&#10;&lt;/mxfile&gt;">
+  <title>既存パスキーから PQC 対応パスキーへの移行</title>
+  <rect x="20" y="5" width="1145" height="507" fill="#ffffff" />
+  <defs>
+    <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 L6 3 L0 6 Z" fill="#64748b" />
+    </marker>
+  </defs>
+  <path d="M275 215 H328" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+  <path d="M565 215 H618" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+  <path d="M855 215 H908" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+  <g id="title">
+    <text font-family="Arial, Noto Sans CJK JP, sans-serif" font-size="22" fill="#0f172a" text-anchor="start">
+      <tspan x="42" y="39.76">
+        <tspan font-weight="700">既存パスキーから PQC 対応パスキーへの移行（2026年12月時点）</tspan>
+      </tspan>
+    </text>
+  </g>
+  <g id="screen0">
+    <rect x="40" y="90" width="235" height="250" rx="18.8" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
+  </g>
+  <g id="caption0">
+    <text font-family="Arial, Noto Sans CJK JP, sans-serif" font-size="15" fill="#334155" text-anchor="middle">
+      <tspan x="157.5" y="72.95">
+        <tspan font-weight="700">ログイン画面</tspan>
+      </tspan>
+    </text>
+  </g>
+  <g id="screen1">
+    <rect x="330" y="90" width="235" height="250" rx="18.8" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
+  </g>
+  <g id="caption1">
+    <text font-family="Arial, Noto Sans CJK JP, sans-serif" font-size="15" fill="#334155" text-anchor="middle">
+      <tspan x="447.5" y="72.95">
+        <tspan font-weight="700">パスキー認証</tspan>
+      </tspan>
+    </text>
+  </g>
+  <g id="screen2">
+    <rect x="620" y="90" width="235" height="250" rx="18.8" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
+  </g>
+  <g id="caption2">
+    <text font-family="Arial, Noto Sans CJK JP, sans-serif" font-size="15" fill="#334155" text-anchor="middle">
+      <tspan x="737.5" y="72.95">
+        <tspan font-weight="700">ログイン後の画面</tspan>
+      </tspan>
+    </text>
+  </g>
+  <g id="screen3">
+    <rect x="910" y="90" width="235" height="250" rx="18.8" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
+  </g>
+  <g id="caption3">
+    <text font-family="Arial, Noto Sans CJK JP, sans-serif" font-size="15" fill="#334155" text-anchor="middle">
+      <tspan x="1027.5" y="72.95">
+        <tspan font-weight="700">パスキー登録</tspan>
+      </tspan>
+    </text>
+  </g>
+  <g id="s0title">
+    <text font-family="Arial, Noto Sans CJK JP, sans-serif" font-size="21" fill="#334155" text-anchor="middle">
+      <tspan x="157.5" y="142.43">
+        <tspan font-weight="700">ログイン</tspan>
+      </tspan>
+    </text>
+  </g>
+  <g id="login">
+    <rect x="60" y="212" width="195" height="40" rx="4.8" fill="#2563eb" stroke="none" stroke-width="1" />
+    <text font-family="Arial, Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle">
+      <tspan x="157.5" y="236.62">
+        <tspan font-weight="700">パスキーでログイン</tspan>
+      </tspan>
+    </text>
+  </g>
+  <g id="s1title">
+    <text font-family="Arial, Noto Sans CJK JP, sans-serif" font-size="19" fill="#334155" text-anchor="middle">
+      <tspan x="447.5" y="137.27">
+        <tspan font-weight="700">本人確認</tspan>
+      </tspan>
+    </text>
+  </g>
+  <g id="prompt1">
+    <rect x="345" y="165" width="205" height="100" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1" />
+    <text font-family="Arial, Noto Sans CJK JP, sans-serif" font-size="14" fill="#0f172a" text-anchor="middle">
+      <tspan x="447.5" y="201.42">
+        <tspan font-weight="400">既存のパスキーを使用</tspan>
+      </tspan>
+      <tspan x="447.5" y="219.62" />
+      <tspan x="447.5" y="237.82">
+        <tspan font-weight="400">生体認証 / PIN など</tspan>
+      </tspan>
+    </text>
+  </g>
+  <g id="oldalg">
+    <text font-family="Arial, Noto Sans CJK JP, sans-serif" font-size="13" fill="#334155" text-anchor="middle">
+      <tspan x="447.5" y="298.29">
+        <tspan font-weight="400">ES256 など</tspan>
+      </tspan>
+    </text>
+  </g>
+  <g id="s2title">
+    <text font-family="Arial, Noto Sans CJK JP, sans-serif" font-size="19" fill="#334155" text-anchor="middle">
+      <tspan x="737.5" y="135.27">
+        <tspan font-weight="700">ログイン成功</tspan>
+      </tspan>
+    </text>
+  </g>
+  <g id="update">
+    <text font-family="Arial, Noto Sans CJK JP, sans-serif" font-size="13" fill="#334155" text-anchor="middle">
+      <tspan x="737.5" y="176.84">
+        <tspan font-weight="400">量子耐性のある</tspan>
+      </tspan>
+      <tspan x="737.5" y="193.74">
+        <tspan font-weight="400">パスキーを追加しませんか？</tspan>
+      </tspan>
+    </text>
+  </g>
+  <g id="add">
+    <rect x="640" y="218" width="195" height="40" rx="4.8" fill="#2563eb" stroke="none" stroke-width="1" />
+    <text font-family="Arial, Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle">
+      <tspan x="737.5" y="242.62">
+        <tspan font-weight="700">新しいパスキーを登録</tspan>
+      </tspan>
+    </text>
+  </g>
+  <g id="skip">
+    <text font-family="Arial, Noto Sans CJK JP, sans-serif" font-size="13" fill="#64748b" text-anchor="middle">
+      <tspan x="737.5" y="290.29">
+        <tspan font-weight="400">あとで登録する</tspan>
+      </tspan>
+    </text>
+  </g>
+  <g id="s3title">
+    <text font-family="Arial, Noto Sans CJK JP, sans-serif" font-size="19" fill="#334155" text-anchor="middle">
+      <tspan x="1027.5" y="137.27">
+        <tspan font-weight="700">パスキーを作成</tspan>
+      </tspan>
+    </text>
+  </g>
+  <g id="prompt2">
+    <rect x="925" y="165" width="205" height="100" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1" />
+    <text font-family="Arial, Noto Sans CJK JP, sans-serif" font-size="14" fill="#0f172a" text-anchor="middle">
+      <tspan x="1027.5" y="201.42">
+        <tspan font-weight="400">新しいパスキーを保存</tspan>
+      </tspan>
+      <tspan x="1027.5" y="219.62" />
+      <tspan x="1027.5" y="237.82">
+        <tspan font-weight="400">生体認証 / PIN など</tspan>
+      </tspan>
+    </text>
+  </g>
+  <g id="newalg">
+    <text font-family="Arial, Noto Sans CJK JP, sans-serif" font-size="13" fill="#047857" text-anchor="middle">
+      <tspan x="1027.5" y="298.29">
+        <tspan font-weight="700">ML-DSA-xx</tspan>
+      </tspan>
+    </text>
+  </g>
+  <g id="api1">
+    <rect x="330" y="356" width="235" height="62" rx="9.3" fill="#e0f2fe" stroke="none" stroke-width="1" />
+    <text font-family="Arial, Noto Sans CJK JP, sans-serif" font-size="13" fill="#075985" text-anchor="middle">
+      <tspan x="447.5" y="382.84">
+        <tspan font-weight="700">① Assertion</tspan>
+      </tspan>
+      <tspan x="447.5" y="399.74">
+        <tspan font-weight="400">navigator.credentials.get()</tspan>
+      </tspan>
+    </text>
+  </g>
+  <g id="rp">
+    <rect x="620" y="356" width="235" height="78" rx="11.7" fill="#f1f5f9" stroke="none" stroke-width="1" />
+    <text font-family="Arial, Noto Sans CJK JP, sans-serif" font-size="13" fill="#334155" text-anchor="middle">
+      <tspan x="737.5" y="382.39">
+        <tspan font-weight="700">RP による判定</tspan>
+      </tspan>
+      <tspan x="737.5" y="399.29">
+        <tspan font-weight="400">Credential ID から登録済みの</tspan>
+      </tspan>
+      <tspan x="737.5" y="416.19">
+        <tspan font-weight="400">COSE alg を確認（PQC 未対応）</tspan>
+      </tspan>
+    </text>
+  </g>
+  <g id="api2">
+    <rect x="910" y="356" width="235" height="78" rx="11.7" fill="#dcfce7" stroke="none" stroke-width="1" />
+    <text font-family="Arial, Noto Sans CJK JP, sans-serif" font-size="12" fill="#166534" text-anchor="middle">
+      <tspan x="1027.5" y="383.36">
+        <tspan font-weight="700">② Attestation（登録）</tspan>
+      </tspan>
+      <tspan x="1027.5" y="398.96">
+        <tspan font-weight="400">navigator.credentials.create()</tspan>
+      </tspan>
+      <tspan x="1027.5" y="414.56">
+        <tspan font-weight="400">pubKeyCredParams で ML-DSA を指定</tspan>
+      </tspan>
+    </text>
+  </g>
+  <g id="note">
+    <rect x="330" y="459" width="815" height="43" rx="6.45" fill="#fff7ed" stroke="none" stroke-width="1" />
+    <text font-family="Arial, Noto Sans CJK JP, sans-serif" font-size="14" fill="#9a3412" text-anchor="middle">
+      <tspan x="737.5" y="485.12">
+        <tspan font-weight="700">UX 上の課題</tspan>
+        <tspan font-weight="400">　認証と登録で、利用者にパスキー操作が連続して求められる</tspan>
+      </tspan>
+    </text>
+  </g>
+</svg>

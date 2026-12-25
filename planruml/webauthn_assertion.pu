@@ -31,9 +31,10 @@ opt usernameが指定されている場合
         UI --> User : エラー表示
     end
 end
-RP -> Py : generate_authentication_options(...)\n既存Credentialのリスト末尾最大64件を指定
+RP -> RP : [提案] preferredAlgs = RPの移行方針に基づく優先順位\n(ML-DSA-87, ML-DSA-65, ML-DSA-44, ES384, ES256, RS256)
+RP -> Py : generate_authentication_options(..., preferred_algs)\n既存Credentialのリスト末尾最大64件を指定
 Py -> Py : challenge生成 (64バイトの乱数)
-Py --> RP : PublicKeyCredentialRequestOptions
+Py --> RP : PublicKeyCredentialRequestOptions\npreferredAlgsを含む
 RP -> Redis : Djangoのsession keyをキーにoptionsを一時保存\n(DB 3、120秒)
 RP --> UI : options JSON\nhintsを追加
 

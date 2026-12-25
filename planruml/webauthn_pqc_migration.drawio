@@ -1,0 +1,94 @@
+<mxfile host="65bd71144e">
+    <diagram id="_eR-XPePDWDk2tQh_2m-" name="Page-1">
+        <mxGraphModel dx="1163" dy="1623" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0" adaptiveColors="auto">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#334155;fontSize=13;align=left;fontSize=22;fontColor=#0f172a;html=1;whiteSpace=wrap;" value="&lt;b&gt;既存パスキーから PQC 対応パスキーへの移行（2026年12月時点）&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="35" width="1105" x="40" y="15" as="geometry"/>
+                </mxCell>
+                <mxCell id="screen0" parent="1" style="rounded=1;arcSize=8;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=2;html=1;whiteSpace=wrap;" value="" vertex="1">
+                    <mxGeometry height="250" width="235" x="40" y="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="caption0" parent="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#334155;fontSize=13;fontSize=15;html=1;whiteSpace=wrap;" value="&lt;b&gt;ログイン画面&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="30" width="235" x="40" y="53" as="geometry"/>
+                </mxCell>
+                <mxCell id="screen1" parent="1" style="rounded=1;arcSize=8;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=2;html=1;whiteSpace=wrap;" value="" vertex="1">
+                    <mxGeometry height="250" width="235" x="330" y="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="caption1" parent="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#334155;fontSize=13;fontSize=15;html=1;whiteSpace=wrap;" value="&lt;b&gt;パスキー認証&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="30" width="235" x="330" y="53" as="geometry"/>
+                </mxCell>
+                <mxCell id="screen2" parent="1" style="rounded=1;arcSize=8;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=2;html=1;whiteSpace=wrap;" value="" vertex="1">
+                    <mxGeometry height="250" width="235" x="620" y="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="caption2" parent="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#334155;fontSize=13;fontSize=15;html=1;whiteSpace=wrap;" value="&lt;b&gt;ログイン後の画面&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="30" width="235" x="620" y="53" as="geometry"/>
+                </mxCell>
+                <mxCell id="screen3" parent="1" style="rounded=1;arcSize=8;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=2;html=1;whiteSpace=wrap;" value="" vertex="1">
+                    <mxGeometry height="250" width="235" x="910" y="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="caption3" parent="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#334155;fontSize=13;fontSize=15;html=1;whiteSpace=wrap;" value="&lt;b&gt;パスキー登録&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="30" width="235" x="910" y="53" as="geometry"/>
+                </mxCell>
+                <mxCell id="s0title" parent="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#334155;fontSize=13;fontSize=21;html=1;whiteSpace=wrap;" value="&lt;b&gt;ログイン&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="45" width="205" x="55" y="113" as="geometry"/>
+                </mxCell>
+                <mxCell id="login" parent="1" style="rounded=1;arcSize=12;fillColor=#2563eb;strokeColor=none;fontColor=#ffffff;fontStyle=1;fontSize=14;html=1;whiteSpace=wrap;" value="パスキーでログイン" vertex="1">
+                    <mxGeometry height="40" width="195" x="60" y="212" as="geometry"/>
+                </mxCell>
+                <mxCell id="s1title" parent="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#334155;fontSize=13;fontSize=19;html=1;whiteSpace=wrap;" value="&lt;b&gt;本人確認&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="40" width="205" x="345" y="111" as="geometry"/>
+                </mxCell>
+                <mxCell id="prompt1" parent="1" style="rounded=1;arcSize=10;fillColor=#f1f5f9;strokeColor=#94a3b8;fontColor=#0f172a;fontSize=14;html=1;whiteSpace=wrap;" value="既存のパスキーを使用&lt;br&gt;&lt;br&gt;生体認証 / PIN など" vertex="1">
+                    <mxGeometry height="100" width="205" x="345" y="165" as="geometry"/>
+                </mxCell>
+                <mxCell id="oldalg" parent="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#334155;fontSize=13;html=1;whiteSpace=wrap;" value="ES256 など" vertex="1">
+                    <mxGeometry height="34" width="205" x="345" y="277" as="geometry"/>
+                </mxCell>
+                <mxCell id="s2title" parent="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#334155;fontSize=13;fontSize=19;html=1;whiteSpace=wrap;" value="&lt;b&gt;ログイン成功&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="40" width="205" x="635" y="109" as="geometry"/>
+                </mxCell>
+                <mxCell id="update" parent="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#334155;fontSize=13;html=1;whiteSpace=wrap;" value="量子耐性のある&lt;br&gt;パスキーを追加しませんか？" vertex="1">
+                    <mxGeometry height="52" width="205" x="635" y="155" as="geometry"/>
+                </mxCell>
+                <mxCell id="add" parent="1" style="rounded=1;arcSize=12;fillColor=#2563eb;strokeColor=none;fontColor=#ffffff;fontStyle=1;fontSize=14;html=1;whiteSpace=wrap;" value="新しいパスキーを登録" vertex="1">
+                    <mxGeometry height="40" width="195" x="640" y="218" as="geometry"/>
+                </mxCell>
+                <mxCell id="skip" parent="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#334155;fontSize=13;fontColor=#64748b;html=1;whiteSpace=wrap;" value="あとで登録する" vertex="1">
+                    <mxGeometry height="32" width="195" x="640" y="270" as="geometry"/>
+                </mxCell>
+                <mxCell id="s3title" parent="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#334155;fontSize=13;fontSize=19;html=1;whiteSpace=wrap;" value="&lt;b&gt;パスキーを作成&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="40" width="205" x="925" y="111" as="geometry"/>
+                </mxCell>
+                <mxCell id="prompt2" parent="1" style="rounded=1;arcSize=10;fillColor=#f1f5f9;strokeColor=#94a3b8;fontColor=#0f172a;fontSize=14;html=1;whiteSpace=wrap;" value="新しいパスキーを保存&lt;br&gt;&lt;br&gt;生体認証 / PIN など" vertex="1">
+                    <mxGeometry height="100" width="205" x="925" y="165" as="geometry"/>
+                </mxCell>
+                <mxCell id="newalg" parent="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#334155;fontSize=13;fontColor=#047857;fontStyle=1;html=1;whiteSpace=wrap;" value="ML-DSA-xx" vertex="1">
+                    <mxGeometry height="34" width="205" x="925" y="277" as="geometry"/>
+                </mxCell>
+                <mxCell id="api1" parent="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#334155;fontSize=13;fillColor=#e0f2fe;rounded=1;fontColor=#075985;html=1;whiteSpace=wrap;" value="&lt;b&gt;① Assertion&lt;/b&gt;&lt;br&gt;navigator.credentials.get()" vertex="1">
+                    <mxGeometry height="62" width="235" x="330" y="356" as="geometry"/>
+                </mxCell>
+                <mxCell id="rp" parent="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#334155;fontSize=13;fillColor=#f1f5f9;rounded=1;html=1;whiteSpace=wrap;" value="&lt;b&gt;RP による判定&lt;/b&gt;&lt;br&gt;Credential ID から登録済みの&lt;br&gt;COSE alg を確認（PQC 未対応）" vertex="1">
+                    <mxGeometry height="78" width="235" x="620" y="356" as="geometry"/>
+                </mxCell>
+                <mxCell id="api2" parent="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#334155;fontSize=13;fillColor=#dcfce7;rounded=1;fontColor=#166534;fontSize=12;html=1;whiteSpace=wrap;" value="&lt;b&gt;② Attestation（登録）&lt;/b&gt;&lt;br&gt;navigator.credentials.create()&lt;br&gt;pubKeyCredParams で ML-DSA を指定" vertex="1">
+                    <mxGeometry height="78" width="235" x="910" y="356" as="geometry"/>
+                </mxCell>
+                <mxCell id="note" parent="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#334155;fontSize=13;rounded=1;fillColor=#fff7ed;fontColor=#9a3412;fontSize=14;html=1;whiteSpace=wrap;" value="&lt;b&gt;UX 上の課題&lt;/b&gt;　認証と登録で、利用者にパスキー操作が連続して求められる" vertex="1">
+                    <mxGeometry height="43" width="815" x="330" y="459" as="geometry"/>
+                </mxCell>
+                <mxCell id="e0" edge="1" parent="1" source="screen0" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#64748b;endArrow=block;endFill=1;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" target="screen1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" edge="1" parent="1" source="screen1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#64748b;endArrow=block;endFill=1;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" target="screen2">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2" edge="1" parent="1" source="screen2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#64748b;endArrow=block;endFill=1;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" target="screen3">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
