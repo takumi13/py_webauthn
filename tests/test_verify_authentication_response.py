@@ -21,7 +21,11 @@ from webauthn.helpers.exceptions import (
     InvalidJSONStructure,
 )
 
+from webauthn import generate_registration_options, options_to_json
+from webauthn.helpers.structs import AuthenticatorSelectionCriteria, ResidentKeyRequirement, UserVerificationRequirement
 
+from cryptography.hazmat.primitives.asymmetric import mldsa
+from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
 class TestVerifyAuthenticationResponse(TestCase):
     def test_verify_authentication_response_with_EC2_public_key(self):
         credential = """{
@@ -202,6 +206,150 @@ class TestVerifyAuthenticationResponse(TestCase):
         )
 
         assert verification.new_sign_count == 7
+
+    def _verify_packed_round_trip(
+        self, options, supported_algs, alg, public_key, sign
+    ) -> None:
+        rp_id = options.rp.id
+        rp_hash = hashlib.sha256(rp_id.encode()).digest()
+        credential_id = b"new-credential"
+
+        registration_data = (
+            rp_hash
+            + b"\x45"
+            + struct.pack(">I", 0)
+            + bytes(16)
+            + struct.pack(">H", len(credential_id))
+            + credential_id
+            + public_key
+        )
+
+        origin = "https://example.com"
+        encoded_id = bytes_to_base64url(credential_id)
+
+        def client_data(operation: str, challenge: bytes) -> bytes:
+            return json.dumps({
+                "type": operation,
+                "origin": origin,
+                "challenge": bytes_to_base64url(challenge),
+            }).encode()
+
+        registration_challenge = options.challenge
+        registration_json = client_data("webauthn.create", registration_challenge)
+        attestation = encode_cbor({
+            "fmt": "packed",
+            "attStmt": {
+                "alg": alg,
+                "sig": sign(registration_data + hashlib.sha256(registration_json).digest()),
+            },
+            "authData": registration_data,
+        })
+        registered = verify_registration_response(
+            credential={
+                "id": encoded_id,
+                "rawId": encoded_id,
+                "type": "public-key",
+                "response": {
+                    "clientDataJSON": bytes_to_base64url(registration_json),
+                    "attestationObject": bytes_to_base64url(attestation),
+                },
+            },
+            expected_challenge=registration_challenge,
+            expected_rp_id=rp_id,
+            expected_origin=origin,
+            require_user_verification=True,
+            supported_pub_key_algs=supported_algs,
+        )
+        self.assertEqual(registered.fmt, "packed")
+        self.assertEqual(registered.credential_id, credential_id)
+        self.assertEqual(registered.credential_public_key, public_key)
+        self.assertEqual(registered.sign_count, 0)
+        authentication_challenge = b"authenticate"
+        client_json = client_data("webauthn.get", authentication_challenge)
+        auth_data = rp_hash + b"\x05" + struct.pack(">I", 1)
+        signature = sign(auth_data + hashlib.sha256(client_json).digest())
+
+        verified = verify_authentication_response(
+            credential={
+                "id": encoded_id,
+                "rawId": encoded_id,
+                "type": "public-key",
+                "response": {
+                    "clientDataJSON": bytes_to_base64url(client_json),
+                    "authenticatorData": bytes_to_base64url(auth_data),
+                    "signature": bytes_to_base64url(signature),
+                },
+            },
+            expected_challenge=authentication_challenge,
+            expected_rp_id=rp_id,
+            expected_origin=origin,
+            require_user_verification=True,
+            credential_public_key=registered.credential_public_key,
+            credential_current_sign_count=registered.sign_count,
+        )
+        self.assertEqual(verified.credential_id, registered.credential_id)
+        self.assertEqual(verified.new_sign_count, 1)
+        self.assertTrue(verified.user_verified)
+
+    def test_registration_and_authentication_with_pqc_algorithms(self) -> None:
+        supported_algs = [
+            COSEAlgorithmIdentifier.ML_DSA_87,      # pqc
+            COSEAlgorithmIdentifier.ML_DSA_65,      # pqc
+            COSEAlgorithmIdentifier.ML_DSA_44,      # pqc
+            COSEAlgorithmIdentifier.ECDSA_SHA_384,  # classical
+            COSEAlgorithmIdentifier.ECDSA_SHA_256,
+            COSEAlgorithmIdentifier.RSASSA_PKCS1_v1_5_SHA_256,
+        ]
+        options = generate_registration_options(
+            rp_id="example.com",
+            rp_name="Example Co",
+            user_id=b"test-user",
+            user_name="lee",
+            authenticator_selection=AuthenticatorSelectionCriteria(
+                resident_key=ResidentKeyRequirement.REQUIRED,
+                user_verification=UserVerificationRequirement.PREFERRED,
+            ),
+            supported_pub_key_algs=supported_algs,
+        )
+        params = json.loads(options_to_json(options))["pubKeyCredParams"]
+        ml_dsa_key_types = {
+            COSEAlgorithmIdentifier.ML_DSA_87: mldsa.MLDSA87PrivateKey,
+            COSEAlgorithmIdentifier.ML_DSA_65: mldsa.MLDSA65PrivateKey,
+            COSEAlgorithmIdentifier.ML_DSA_44: mldsa.MLDSA44PrivateKey,
+        }
+        self.assertEqual(
+            [param["alg"] for param in params],
+            supported_algs
+        )
+        for alg in supported_algs:
+            with self.subTest(alg=alg.name):
+                if alg in ml_dsa_key_types:
+                    private_key = ml_dsa_key_types[alg].generate()
+                    public_key = encode_cbor({
+                        1: 7,
+                        3: alg,
+                        -1: private_key.public_key().public_bytes(
+                            Encoding.Raw, PublicFormat.Raw
+                        ),
+                    })
+                    self._verify_packed_round_trip(
+                        options, supported_algs, alg, public_key, private_key.sign
+                    )
+                elif alg == COSEAlgorithmIdentifier.ECDSA_SHA_384:
+                    private_key = ec.generate_private_key(ec.SECP384R1())
+                    point = private_key.public_key().public_numbers()
+                    public_key = encode_cbor({
+                        1: 2, 3: alg, -1: 2,
+                        -2: point.x.to_bytes(48, "big"),
+                        -3: point.y.to_bytes(48, "big"),
+                    })
+
+                    def sign(data: bytes) -> bytes:
+                        return private_key.sign(data, ec.ECDSA(hashes.SHA384()))
+
+                    self._verify_packed_round_trip(
+                        options, supported_algs, alg, public_key, sign
+                    )
 
     def test_authenticates_with_registered_es384_key(self) -> None:
         private_key = ec.generate_private_key(ec.SECP384R1())
