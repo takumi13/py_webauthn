@@ -6,7 +6,8 @@ import struct
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import ec
 
-from webauthn import verify_authentication_response
+from webauthn import verify_authentication_response, verify_registration_response
+from webauthn.helpers.cose import COSEAlgorithmIdentifier
 from webauthn.helpers import (
     base64url_to_bytes,
     parse_authentication_credential_json,
@@ -201,6 +202,98 @@ class TestVerifyAuthenticationResponse(TestCase):
         )
 
         assert verification.new_sign_count == 7
+
+    def test_authenticates_with_registered_es384_key(self) -> None:
+        private_key = ec.generate_private_key(ec.SECP384R1())
+        point = private_key.public_key().public_numbers()
+        public_key = encode_cbor({
+            1: 2,
+            3: -35,
+            -1: 2,
+            -2: point.x.to_bytes(48, "big"),
+            -3: point.y.to_bytes(48, "big"),
+        })
+
+        rp_id = "example.com"
+        rp_hash = hashlib.sha256(rp_id.encode()).digest()
+        credential_id = b"new-credential"
+
+        registration_data = (
+            rp_hash
+            + b"\x45"
+            + struct.pack(">I", 0)
+            + bytes(16)
+            + struct.pack(">H", len(credential_id))
+            + credential_id
+            + public_key
+        )
+
+        origin = "https://example.com"
+        encoded_id = bytes_to_base64url(credential_id)
+
+        def client_data(operation: str, challenge: bytes) -> bytes:
+            return json.dumps({
+                "type": operation,
+                "origin": origin,
+                "challenge": bytes_to_base64url(challenge),
+            }).encode()
+
+        registration_challenge = b"register"
+        attestation = encode_cbor({
+            "fmt": "none",
+            "attStmt": {},
+            "authData": registration_data,
+        })
+        registered = verify_registration_response(
+            credential={
+                "id": encoded_id,
+                "rawId": encoded_id,
+                "type": "public-key",
+                "response": {
+                    "clientDataJSON": bytes_to_base64url(
+                        client_data("webauthn.create", registration_challenge)
+                    ),
+                    "attestationObject": bytes_to_base64url(attestation),
+                },
+            },
+            expected_challenge=registration_challenge,
+            expected_rp_id=rp_id,
+            expected_origin=origin,
+            require_user_verification=True,
+            supported_pub_key_algs=[COSEAlgorithmIdentifier.ECDSA_SHA_384],
+        )
+        self.assertEqual(registered.credential_id, credential_id)
+        self.assertEqual(registered.credential_public_key, public_key)
+        self.assertEqual(registered.sign_count, 0)
+        authentication_challenge = b"authenticate"
+        client_json = client_data("webauthn.get", authentication_challenge)
+        auth_data = rp_hash + b"\x05" + struct.pack(">I", 1)
+        signature = private_key.sign(
+            auth_data + hashlib.sha256(client_json).digest(),
+            ec.ECDSA(hashes.SHA384()),
+        )
+
+        verified = verify_authentication_response(
+            credential={
+                "id": encoded_id,
+                "rawId": encoded_id,
+                "type": "public-key",
+                "response": {
+                    "clientDataJSON": bytes_to_base64url(client_json),
+                    "authenticatorData": bytes_to_base64url(auth_data),
+                    "signature": bytes_to_base64url(signature),
+                },
+            },
+            expected_challenge=authentication_challenge,
+            expected_rp_id=rp_id,
+            expected_origin=origin,
+            require_user_verification=True,
+            credential_public_key=registered.credential_public_key,
+            credential_current_sign_count=registered.sign_count,
+        )
+        self.assertEqual(verified.credential_id, registered.credential_id)
+        self.assertEqual(verified.new_sign_count, 1)
+        self.assertTrue(verified.user_verified)
 
     def test_verify_authentication_response_with_EC2_P384_public_key(self) -> None:
         """
