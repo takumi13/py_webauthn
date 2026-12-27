@@ -12,8 +12,13 @@ from webauthn.helpers.structs import (
     PublicKeyCredentialUserEntity,
     ResidentKeyRequirement,
 )
-from webauthn import generate_registration_options
+from webauthn import (
+    generate_registration_options,
+    base64url_to_bytes,
+    options_to_json
+)
 
+import json
 
 class TestGenerateRegistrationOptions(TestCase):
     @patch("secrets.token_bytes")
@@ -46,6 +51,31 @@ class TestGenerateRegistrationOptions(TestCase):
         assert options.exclude_credentials == []
         assert options.authenticator_selection is None
         assert options.attestation == AttestationConveyancePreference.NONE
+
+    def test_refresh_options_exclude_only_other_credential(self) -> None:
+        user_id = b"\x00\xff\x01"
+        options = generate_registration_options(
+            rp_id="example.com",
+            rp_name="Example Co",
+            user_id=user_id,
+            user_name="lee",
+            authenticator_selection=AuthenticatorSelectionCriteria(
+                resident_key=ResidentKeyRequirement.REQUIRED,
+            ),
+            exclude_credentials=[
+                PublicKeyCredentialDescriptor(id=b"B")
+            ],
+            supported_pub_key_algs=[
+                COSEAlgorithmIdentifier.ECDSA_SHA_384
+            ]
+        )
+        data = json.loads(options_to_json(options))
+        assert data["rp"]["id"] == "example.com"
+        assert base64url_to_bytes(data["user"]["id"]) == user_id
+        assert [
+            base64url_to_bytes(item["id"]) for item in data["excludeCredentials"]
+        ] == [b"B"]
+        assert data["pubKeyCredParams"] == [{"type": "public-key", "alg": -35}]
 
     def test_generates_options_with_custom_values(self) -> None:
         user_id = "ABAV6QWPBEY9WOTOA1A4".encode("utf-8")
