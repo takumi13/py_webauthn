@@ -1,0 +1,35 @@
+@startuml
+title WebAuthn Algorithm Upgrades（復旧時）
+
+skinparam defaultFontName Noto Sans CJK JP
+hide footbox
+
+participant RP
+participant "FIDOサーバ" as FIDO
+participant Authenticator as Auth
+
+note over FIDO, Auth
+  通信切断によりアップグレード結果が未到達
+  FIDOサーバ：旧Credential Aのみ登録済み
+  Authenticator：旧Credential A・新Credential Bを保持
+end note
+
+RP -> FIDO : 認証オプション要求
+
+opt ユーザー名なし認証の場合
+    FIDO --> RP : 認証オプション
+    RP -> Auth : **navigator.credentials.get()**\nallowCredentials: []\nextensions: { restoreCredentials: true }
+    Auth --> RP : 新Credential BのAssertion\nrestoreCredentials.existingCredentials: [A, B]
+    RP -> FIDO : Assertion
+    FIDO -> FIDO : Bは未登録\nexistingCredentialsと登録済IDを照合\n一致する旧Credential Aを特定
+end
+
+FIDO --> RP : 認証オプション（新しいchallenge）
+RP -> Auth : **navigator.credentials.get()**\nallowCredentials: [{ id: A, type: "public-key" }]
+Auth -> Auth : 旧Credential Aを選択\n未登録の新Credential Bを削除
+Auth --> RP : 旧Credential AのAssertion
+RP -> FIDO : Assertion
+FIDO -> FIDO : 旧Credential Aの公開鍵で検証
+FIDO --> RP : 認証結果
+
+@enduml

@@ -1,0 +1,43 @@
+@startuml
+title WebAuthn Algorithm Upgrades
+
+skinparam defaultFontName Noto Sans CJK JP
+hide footbox
+
+participant RP
+participant "FIDOサーバ" as FIDO
+participant Authenticator as Auth
+
+RP -> FIDO : 認証オプション要求
+FIDO --> RP : 認証オプション
+
+RP -> Auth : **navigator.credentials.get()**
+note over RP, Auth
+  extensions: {
+    algUpgrade: {
+      pubKeyCredParams: [
+        { alg: -48, type: "public-key" }, // ML-DSA-44
+        { alg: -7, type: "public-key" }   // ES256
+      ]
+    }
+  }
+end note
+
+Auth -> Auth : 認証用Credentialを選択・ユーザー認証
+Auth -> Auth : pubKeyCredParamsから\n最優先の対応アルゴリズムを選択
+
+opt 選択したアルゴリズムが認証用Credentialと異なる場合
+    Auth -> Auth : 新しいCredentialを作成\n（旧Credentialは保持）
+    Auth -> Auth : algUpgrade.authDataに\n新Credentialの情報を設定
+end
+
+Auth -> Auth : 認証用CredentialでAssertionを署名\n（新Credentialの情報も署名対象）
+Auth --> RP : Assertion
+RP -> FIDO : Assertion
+FIDO -> FIDO : Assertion・新Credentialの情報を検証
+opt 検証成功・新Credentialの情報あり
+    FIDO -> FIDO : 新Credentialを登録し\n旧Credentialの情報を置き換え
+end
+FIDO --> RP : 認証結果
+
+@enduml

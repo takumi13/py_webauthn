@@ -1,0 +1,131 @@
+@startuml
+title WebAuthn.io - Authenticate / Assertion
+
+skinparam defaultFontName Noto Sans CJK JP
+skinparam defaultFontSize 14
+hide footbox
+autonumber
+
+actor "利用者" as User
+participant "Web画面\n(Alpine.js)" as UI
+participant "SimpleWebAuthn\nBrowser 12.0.0" as SW
+participant "ブラウザ\nWebAuthn API" as Browser
+participant "認証器\n(Authenticator)" as Auth
+participant "RPサーバー\n(Django)" as RP
+participant "py_webauthn\n3.1.0" as Py
+database "Redis" as Redis
+
+== 認証オプションの取得 ==
+
+' webauthn.io/_app/homepage/templates/homepage/sections/webauthn_form.html
+User -> UI : Authenticate 押下
+UI -> UI : handleClickAuthenticate()\nhandleSubmit() → _startAuthentication(false)
+UI -> RP : POST /authentication/options\n{username, user_verification, hints}
+' webauthn.io/_app/homepage/views/authentication_options.py
+' webauthn.io/_app/homepage/services/authentication.py
+opt usernameが指定されている場合
+    RP -> Redis : ユーザーの登録済みCredential取得 (DB 0)
+    Redis --> RP : 既存Credential一覧
+    break 登録済みCredentialが存在しない場合
+        RP --> UI : HTTP 400 {"error": "..."}
+        UI --> User : エラー表示
+    end
+end
+RP -> RP : [提案] preferredAlgs = RPの移行方針に基づく優先順位\n(ML-DSA-87, ML-DSA-65, ML-DSA-44, ES384, ES256, RS256)
+RP -> Py : generate_authentication_options(..., preferred_algs)\n既存Credentialのリスト末尾最大64件を指定
+Py -> Py : challenge生成 (64バイトの乱数)
+Py --> RP : PublicKeyCredentialRequestOptions\npreferredAlgsを含む
+RP -> Redis : Djangoのsession keyをキーにoptionsを一時保存\n(DB 3、120秒)
+RP --> UI : options JSON\nhintsを追加
+
+== WebAuthn APIによるAssertion生成 ==
+
+UI -> SW : startAuthentication({optionsJSON,\nuseBrowserAutofill: false})
+SW -> SW : challenge, allowCredentials[].id\nをBase64URLからバイナリへ変換
+SW -> Browser : **navigator.credentials.get({publicKey, signal})**
+note over SW, Browser
+  **publicKey の主要オプション（画面初期値）**
+  rpId: RP_ID （登録時と同じRP）
+  challenge: サーバーで生成した乱数
+  allowCredentials: [
+    {id: 登録済みCredential IDのバイナリ,
+     type: "public-key", transports: [...]}, ...
+  ]
+    usernameが空の場合は空のリストが返り、
+    通常認証ではAPI呼び出し時に省略
+    （Discoverable Credentialから選択）
+  userVerification: "preferred" （本人確認を推奨）
+    required / discouraged も選択可能
+  timeout: 60000 （ミリ秒）
+  hints: [] （認証器の優先候補）
+end note
+
+' Conditional UIは画面初期化時にも別途開始される
+note over UI, Browser
+  画面初期化時のConditional UIでは
+  _startAuthentication(true) を実行。
+  usernameを指定せず、get() に
+  mediation: "conditional", publicKey.allowCredentials: []
+  を指定する。以下の署名検証処理は共通。
+end note
+
+' 以下のブラウザ・認証器内部はAPIの動作を概念的に表現
+Browser -> Browser : clientDataJSON生成\n(type = "webauthn.get", challenge, origin)
+Browser -> Auth : Assertion生成要求\nRP ID、allowCredentials、clientDataHash等
+Auth -> User : Credential選択・ユーザー操作・\n必要に応じて本人確認を要求
+User --> Auth : 承認 / 生体認証 / PIN等
+Auth -> Auth : 登録時のCredentialに対応する秘密鍵を選択\nauthenticatorData生成（RP ID hash、flags、signCount等）
+Auth -> Auth : **signature = Sign(秘密鍵,\nauthenticatorData || SHA-256(clientDataJSON))**
+Auth --> Browser : Credential ID、authenticatorData、\nsignature、userHandle等
+Browser --> SW : PublicKeyCredential\n(response: AuthenticatorAssertionResponse)
+SW -> SW : 応答をJSON化（バイナリはBase64URL）
+SW --> UI : authResp
+note over UI, SW
+  **主な認証応答**
+  id / rawId / type
+  response.clientDataJSON
+  response.authenticatorData
+  response.signature
+  response.userHandle（取得できた場合）
+end note
+
+== Assertionの検証と認証完了 ==
+
+UI -> RP : POST /authentication/verification\n{username, response: authResp}
+' webauthn.io/_app/homepage/views/authentication_verification.py
+' webauthn.io/_app/homepage/services/credential.py
+RP -> Redis : 応答のidで登録済みCredential取得 (DB 0)
+Redis --> RP : 公開鍵、username、保存済みsignCount等
+RP -> RP : username指定時はCredentialの所有者と照合
+RP -> Redis : session keyで保存したoptionsを取得 (DB 3)
+Redis --> RP : options
+RP -> Redis : optionsを削除（検証前）
+RP -> Py : **verify_authentication_response(...)**
+note over RP, Py
+  credential = 受信したCredential
+  expected_challenge = 保存したchallenge
+  expected_rp_id = RP_ID
+  expected_origin = RP_EXPECTED_ORIGIN
+  require_user_verification = (userVerification == "required")
+  credential_public_key = 登録時に保存した公開鍵
+  credential_current_sign_count = 保存済みsignCount
+end note
+Py -> Py : clientDataJSON・authenticatorDataを解析\nid / rawId、type、challenge、origin、RP ID hashを照合\nUP・必要時UVフラグを検証
+Py -> Py : signCountを検証\n保存値と応答値が両方0なら許容、\nそれ以外は応答値 > 保存値を要求
+Py -> Py : signature_base = authenticatorData\n|| SHA-256(clientDataJSON)
+Py -> Py : **verify_signature(...)**\n登録済み公開鍵とそのアルゴリズムで\n署名を検証
+Py -> Py : バックアップ関連フラグを検証
+alt 検証成功
+    Py --> RP : VerifiedAuthentication\nCredential ID, new_sign_count等
+    RP -> Redis : CredentialのsignCount更新 (DB 0、24時間)
+    RP -> Redis : 登録済みCredentialのusernameを\nDjangoセッションに保存 (DB 1)
+    RP --> UI : HTTP 200 {"verified": true}
+    UI -> RP : GET /profile
+    RP --> UI : ログイン済みプロフィール画面
+    UI --> User : 認証完了
+else 検証失敗
+    Py --> RP : 検証例外
+    RP --> UI : HTTP 400 {"error": "..."}
+    UI --> User : Authentication failed
+end
+@enduml

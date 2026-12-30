@@ -24,6 +24,7 @@ from webauthn.helpers.structs import (
 )
 from webauthn import verify_registration_response
 
+from webauthn.helpers.cose import COSEAlgorithmIdentifier
 
 class TestVerifyRegistrationResponse(TestCase):
     def test_verifies_none_attestation_response(self) -> None:
@@ -70,6 +71,17 @@ class TestVerifyRegistrationResponse(TestCase):
         assert verification.sign_count == 23
         assert verification.credential_backed_up is False
         assert verification.credential_device_type == "single_device"
+
+        with self.assertRaisesRegex(
+            InvalidRegistrationResponse, 'Unsupported credential public key alg "-7"'
+        ):
+            verify_registration_response(
+                credential=credential,
+                expected_challenge=challenge,
+                expected_origin=expected_origin,
+                expected_rp_id=rp_id,
+                supported_pub_key_algs=[COSEAlgorithmIdentifier.ECDSA_SHA_384],
+            )
 
     @patch("webauthn.registration.verify_registration_response.parse_attestation_object")
     def test_verifies_response_optional_user_presence(
